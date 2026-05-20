@@ -8,9 +8,12 @@ namespace OrderSystemDemo.Data.Repositories
 {
     public interface IRepository<T> where T : class
     {
-        void Add(T entity);
-        List<T> GetAll();
-        T GetById(int id);
-        void Delete(T entity);
+        Task AddAsync(T entity);
+
+        Task<List<T>> GetAllAsync();
+
+        Task<T?> GetByIdAsync(int id);
+
+        Task DeleteAsync(T entity);
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,24 +16,28 @@ namespace OrderSystemDemo.Data.Repositories
             _db = db;
         }
 
-        public void Add(T entity)
+        public async Task AddAsync(T entity)
         {
-            _db.Set<T>().Add(entity);
+            await _db.Set<T>().AddAsync(entity);
+
+            await _db.SaveChangesAsync();
         }
 
-        public List<T> GetAll()
+        public async Task<List<T>> GetAllAsync()
         {
-            return _db.Set<T>().ToList();
+            return await _db.Set<T>().ToListAsync();
         }
 
-        public T GetById(int id)
+        public async Task<T?> GetByIdAsync(int id)
         {
-            return _db.Set<T>().Find(id);
+            return await _db.Set<T>().FindAsync(id);
         }
 
-        public void Delete(T entity)
+        public async Task DeleteAsync(T entity)
         {
             _db.Set<T>().Remove(entity);
+
+            await _db.SaveChangesAsync();
         }
     }
 }
